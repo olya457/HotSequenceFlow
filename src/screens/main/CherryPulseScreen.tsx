@@ -23,19 +23,23 @@ const isSmall = height < 680;
 export default function CherryPulseScreen() {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [doneIds, setDoneIds] = useState<string[]>([]);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     getDoneActions().then((ids: string[]) => {
       const uniqueIds = Array.from(new Set(ids));
       setDoneIds(uniqueIds);
 
-      const firstUndone = CHERRY_ACTIONS.findIndex(action => !uniqueIds.includes(action.id));
+      const firstUndone = CHERRY_ACTIONS.findIndex(
+        action => !uniqueIds.includes(action.id),
+      );
       setCurrentIdx(firstUndone !== -1 ? firstUndone : 0);
+      setIsLoaded(true);
     });
   }, []);
 
-  const allDone = doneIds.length >= CHERRY_ACTIONS.length;
   const current = CHERRY_ACTIONS[currentIdx];
+  const allDone = doneIds.length >= CHERRY_ACTIONS.length;
 
   const isDone = useMemo(() => {
     if (!current) return false;
@@ -61,14 +65,10 @@ export default function CherryPulseScreen() {
     if (doneIds.includes(current.id)) return;
 
     await markActionDone(current.id);
-
-    const updatedDoneIds = [...doneIds, current.id];
-    setDoneIds(updatedDoneIds);
-
-    if (updatedDoneIds.length < CHERRY_ACTIONS.length) {
-      const nextIndex = findNextUndoneIndex(updatedDoneIds, currentIdx);
-      setCurrentIdx(nextIndex);
-    }
+    setDoneIds(prev => {
+      if (prev.includes(current.id)) return prev;
+      return [...prev, current.id];
+    });
   };
 
   const handleAnother = () => {
@@ -82,6 +82,17 @@ export default function CherryPulseScreen() {
     const nextIndex = findNextUndoneIndex(doneIds, currentIdx);
     setCurrentIdx(nextIndex);
   };
+
+  if (!isLoaded) {
+    return (
+      <View style={styles.container}>
+        <GradientBackground preset="main" />
+        <SafeScreen withBottomNav style={styles.safe}>
+          <View />
+        </SafeScreen>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
@@ -114,10 +125,13 @@ export default function CherryPulseScreen() {
               </CardBlock>
 
               <CardBlock style={styles.toggleCard}>
-                <Text style={styles.toggleLabel}>Mark as Done</Text>
+                <Text style={styles.toggleLabel}>
+                  {isDone ? 'Done ✓' : 'Mark as Done'}
+                </Text>
                 <Switch
                   value={isDone}
                   onValueChange={handleToggle}
+                  disabled={isDone}
                   trackColor={{ false: COLORS.toggleOff, true: COLORS.toggleOn }}
                   thumbColor={COLORS.white}
                 />
