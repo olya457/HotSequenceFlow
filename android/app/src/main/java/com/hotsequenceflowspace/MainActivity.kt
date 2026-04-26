@@ -1,4 +1,4 @@
-package com.hot.sequence.flow
+package com.hotsequenceflowspace
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

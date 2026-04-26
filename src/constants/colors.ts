@@ -1,16 +1,16 @@
 export const COLORS = {
  
-  splashTop:    '#FFB800',
-  splashMid:    '#FF8C00',
-  splashBot:    '#FF6A00',
+  splashTop:    '#473508ff',
+  splashMid:    '#ae6a18ff',
+  splashBot:    '#efa774ff',
 
-  onboardTop:   '#FF8C00',
-  onboardMid:   '#E84800',
-  onboardBot:   '#C0001A',
+  onboardTop:   '#cc7c1bff',
+  onboardMid:   '#9c4b25ff',
+  onboardBot:   '#4c030dff',
 
-  mainTop:      '#CC0000',
-  mainMid:      '#990000',
-  mainBot:      '#6A0000',
+  mainTop:      '#f06969ff',
+  mainMid:      '#bc4c4cff',
+  mainBot:      '#702222ff',
 
   navBar:        '#F5C518',
   navBarBorder:  '#D4A900',

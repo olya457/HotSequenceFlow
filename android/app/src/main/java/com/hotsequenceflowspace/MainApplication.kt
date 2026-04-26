@@ -1,4 +1,4 @@
-package com.hot.sequence.flow
+package com.hotsequenceflowspace
 
 import android.app.Application
 import com.facebook.react.PackageList
